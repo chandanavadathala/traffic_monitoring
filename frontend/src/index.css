@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-emerald-50 min-h-screen;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-lg border border-white/20 rounded-2xl shadow-lg;
+  }
+  
+  .glass-card-dark {
+    @apply bg-white/60 backdrop-blur-xl border border-white/30 rounded-2xl shadow-xl;
+  }
+  
+  .gradient-primary {
+    @apply bg-gradient-to-r from-sky-400 to-emerald-400;
+  }
+  
+  .gradient-secondary {
+    @apply bg-gradient-to-r from-emerald-400 to-cyan-400;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-sky-600 to-emerald-600 bg-clip-text text-transparent;
+  }
+  
+  .btn-primary {
+    @apply gradient-primary text-white font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply bg-white text-sky-600 font-semibold px-6 py-3 rounded-xl shadow-lg hover:shadow-xl border-2 border-sky-200 hover:border-sky-400 transform hover:scale-105 transition-all duration-300;
+  }
+  
+  .stat-card {
+    @apply glass-card p-6 hover:shadow-2xl transition-all duration-300 hover:-translate-y-1;
+  }
+  
+  .nav-link {
+    @apply text-gray-700 hover:text-sky-600 font-medium transition-colors duration-200 relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-sky-600 transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  .page-container {
+    @apply min-h-screen pt-20 px-4 md:px-8 pb-8;
+  }
+  
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-gray-800 mb-6;
+  }
+  
+  .card-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #38bdf8, #34d399);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0ea5e9, #10b981);
+}
+
+/* Leaflet map styling */
+.leaflet-container {
+  font-family: inherit;
+}
